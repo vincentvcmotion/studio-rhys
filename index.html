@@ -66,21 +66,32 @@ header .btn{min-height:44px;padding:6px 20px;white-space:nowrap}
 
 <style>
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:32px}.top p{max-width:46ch;color:#e9d9cf}
-.reel{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}.reel+h3{margin:48px 0 20px;font-size:24px}
-.reel button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
-.reel .pic{position:relative;display:block;overflow:hidden;border-radius:18px;aspect-ratio:9/16;background:#33241c}
-.reel img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .3s}.reel button:hover img{scale:1.04}
-.reel .pic::after{content:"";position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--ye) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%231b120d'/%3E%3C/svg%3E") center/30px no-repeat}
+.belt{overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);cursor:grab}.belt::-webkit-scrollbar{display:none}
+.reel{display:flex;width:max-content;gap:18px;padding:4px 0 8px}
+.reel button{flex:none;width:clamp(190px,21vw,270px);padding:0;border:0;background:none;text-align:left}
+.reel .pic{position:relative;display:block;overflow:hidden;border-radius:20px;aspect-ratio:9/16;background:#33241c}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel .pic::after{content:"";position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--ye) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15 9a4 4 0 0 1 0 6M17.500 6.500a7.500 7.500 0 0 1 0 11' fill='%231b120d' stroke='%231b120d' stroke-width='1.400' stroke-linecap='round'/%3E%3C/svg%3E") center/26px no-repeat}
 .reel b{display:block;margin-top:12px;font-size:19px;line-height:1.2}.reel small{font-size:15px;color:#d9c5b9;display:block;margin-top:3px;line-height:1.4}
-@media(max-width:820px){.reel{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.reel .pic::after{width:38px;height:38px;right:8px;bottom:8px;background-size:24px}}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.ctl .btn{min-height:46px;padding:8px 20px;color:var(--wh)}
+#stills .top p{color:var(--dim)}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.grid button{padding:0;border:0;background:none;border-radius:16px;overflow:hidden;display:block;aspect-ratio:4/5;box-shadow:0 10px 26px -14px #1b120d80}.grid img{width:100%;height:100%;display:block;object-fit:cover;transition:scale .3s}.grid button:hover img{scale:1.03}
+@media(max-width:820px){.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding:4px max(5vw,18px) 14px;gap:14px}.grid button{flex:0 0 68vw;max-width:320px;scroll-snap-align:center}}
+#still img{display:block;max-width:92vw;max-height:80vh;border-radius:16px}
 dialog{border:0;padding:0;background:none;max-width:none;max-height:none;color:var(--wh)}dialog::backdrop{background:#120b08f2}
 dialog video{display:block;height:min(82vh,150vw);max-width:92vw;aspect-ratio:9/16;border-radius:18px;background:#000}
 dialog .btn{margin:12px auto 0;display:flex}
 </style>
 <section class="band dark" id="work"><div class="in">
-<div class="top"><h2>Watch with the sound on</h2><p>These are concept ads. The brands are invented, so we could show what we'd make for a real one.</p></div>
-<div class="reel" id="ads"></div>
+<div class="top"><h2>Watch with the sound on</h2><p>Tap any ad to hear it. These are concept ads: the brands are invented, so we could show what we'd make for a real one.</p></div>
+<div class="belt" id="belt" tabindex="0" role="group" aria-label="Video ads, scroll sideways for more"><div class="reel" id="ads"></div></div>
+<div class="ctl"><button class="btn l" id="hold">Pause</button><button class="btn l" id="prev" aria-label="Previous ads">Back</button><button class="btn l" id="next" aria-label="More ads">Next</button></div>
 </div></section>
+<section class="band" id="stills"><div class="in">
+<div class="top"><h2>Designs that stop the scroll</h2><p>Image ads for feeds and stories. Each brand gets its own look and its own idea, not a frame cut from the video.</p></div>
+<div class="grid" id="pics"></div>
+</div></section>
+<dialog id="still" aria-label="Design"><img id="bigpic" alt=""><button class="btn y" id="shut2">Close</button></dialog>
 <dialog id="player" aria-label="Video player"><video id="big" controls playsinline></video><button class="btn y" id="shut">Close</button></dialog>
 
 <style>
@@ -209,8 +220,21 @@ const EMAIL = 'vcclips.studio@gmail.com';
 const $=i=>document.getElementById(i), all=s=>[...document.querySelectorAll(s)];
 const ads=[['padiyo','Padiyo','Card game app'],['jauntivo','Jauntivo','Travel app'],['zapollo','Zapollo','Cold brew coffee'],['quillowe','Quillowe','Invoicing app'],['repvanta','Repvanta','Workout app']];
 const more=[['made-zapollo','How we made Zapollo','Behind the scenes'],['made-jauntivo','How we made Jauntivo','Behind the scenes'],['newyear','Happy New Year 2027','Studio greeting']];
-const card=([f,t,s])=>`<button data-v="${f}" aria-label="Play ${t}, ${s}"><span class="pic"><img src="v/${f}.jpg" alt="" loading="lazy"></span><b>${t}</b><small>${s}</small></button>`;
-$('ads').innerHTML=[...ads,...more].map(card).join('');
+const card=([f,t,s],copy)=>`<button data-v="${f}" aria-label="Play ${t}, ${s}, with sound"${copy?' tabindex="-1" aria-hidden="true"':''}><span class="pic"><video src="v/${f}-p.mp4" poster="v/${f}.jpg" muted loop playsinline preload="none"></video></span><b>${t}</b><small>${s}</small></button>`;
+const list=[...ads,...more];$('ads').innerHTML=list.map(x=>card(x)).join('')+list.map(x=>card(x,1)).join('');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,belt=$('belt');let held=calm,busy=0,pos=0,last=0;
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.want=e.isIntersecting;v.want&&!held?v.play().catch(()=>{}):v.pause()}),{threshold:.15});all('.reel video').forEach(v=>{v.muted=true;seen.observe(v)});
+const half=()=>$('ads').children[list.length].offsetLeft-$('ads').children[0].offsetLeft;
+const wrap=()=>{const h=half();if(belt.scrollLeft>=h)belt.scrollLeft-=h;else if(belt.scrollLeft<=0&&busy)belt.scrollLeft+=h;pos=belt.scrollLeft};
+const roll=t=>{const dt=Math.min(50,t-last);last=t;if(!held&&!document.hidden&&t>busy&&!$('player').open){if(Math.abs(pos-belt.scrollLeft)>2)pos=belt.scrollLeft;pos+=dt*.045;const h=half();if(pos>=h)pos-=h;belt.scrollLeft=pos}requestAnimationFrame(roll)};requestAnimationFrame(roll);
+const rest=ms=>{busy=performance.now()+ms};
+belt.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&rest(1e9));belt.addEventListener('pointerleave',()=>rest(300));belt.addEventListener('focusin',()=>rest(1e9));belt.addEventListener('focusout',()=>rest(300));
+for(const n of['touchstart','wheel'])belt.addEventListener(n,()=>rest(3500),{passive:true});belt.addEventListener('touchend',()=>{rest(2500);setTimeout(wrap,1200)},{passive:true});
+const paint=()=>{$('hold').textContent=held?'Play':'Pause';all('.reel video').forEach(v=>held?v.pause():v.want&&v.play().catch(()=>{}))};$('hold').onclick=()=>{held=!held;busy=0;paint()};paint();
+const hop=d=>{const w=($('ads').children[1].offsetLeft-$('ads').children[0].offsetLeft)*2,h=half();if(d<0&&belt.scrollLeft<w)belt.scrollLeft+=h;if(d>0&&belt.scrollLeft>h)belt.scrollLeft-=h;rest(2500);belt.scrollBy({left:d*w,behavior:calm?'auto':'smooth'})};$('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);
+const pics=[['zapollo-1','Zapollo: 3pm called. We hung up.'],['jauntivo-1','Jauntivo: Your sofa will still be there, with a boarding pass from sofa to sun'],['quillowe-1','Quillowe: Just following up on my follow-up, and a paid invoice'],['repvanta-2','Repvanta: Her gym costs two bottles, an older woman lifting water bottles'],['padiyo-2','Padiyo: Sorry, Mum. Pick two.'],['padiyo-1','Padiyo: She raised you. She won\'t spare you.'],['zapollo-2','Zapollo: the same man at 2:59 and at 3:01'],['quillowe-2','Quillowe: You make coffee. We chase money.'],['repvanta-1','Repvanta: January has 31 days. Give us 10 minutes of each.'],['jauntivo-2','Jauntivo: a group chat that never plans the trip. Go already.']];
+$('pics').innerHTML=pics.map(([f,a])=>`<button data-p="${f}"><img src="d/${f}.webp" alt="${a}" loading="lazy" width="900" height="1125"></button>`).join('');
+all('[data-p]').forEach(b=>b.onclick=()=>{$('bigpic').src=`d/${b.dataset.p}.webp`;$('bigpic').alt=b.firstChild.alt;$('still').showModal()});$('shut2').onclick=()=>$('still').close();$('still').onclick=e=>{if(e.target===$('still'))$('still').close()};
 
 const big=$('big'),dlg=$('player'),loop=$('loop');
 all('[data-v]').forEach(b=>b.onclick=()=>{big.poster=`v/${b.dataset.v}.jpg`;big.src=`v/${b.dataset.v}.mp4`;dlg.showModal();big.play().catch(()=>{})});
