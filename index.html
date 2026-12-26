@@ -139,17 +139,19 @@ dialog .btn{margin:12px auto 0;display:flex}
 .plans .btn{margin-top:auto}.tag{align-self:start;background:var(--or);color:var(--ink);font-weight:750;font-size:15px;line-height:1;border-radius:99px;padding:8px 13px;margin-bottom:14px}.same{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;margin-top:40px}.same b{display:block}.same p{color:#e9d9cf}
 @media(max-width:860px){.plans,.same{grid-template-columns:minmax(0,1fr)}.plans .main{order:-1}}
 </style>
+<style>.ngn{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:-8px 0 28px}.ngn .btn{min-height:46px;padding:8px 20px}.ngn span{color:#e9d9cf;max-width:60ch}.price.n{font-size:clamp(36px,4vw,50px)}.same a,.ngn a{text-underline-offset:4px}</style>
 <section class="band dark" id="plans"><div class="in">
-<div class="top"><h2>Fresh ads every week</h2><p>For DTC brands already selling online, and apps that need new ads all the time. All prices are in US dollars, and these are launch prices that will go up later.</p></div>
+<div class="top"><h2>Fresh ads every week</h2><p>For DTC brands already selling online, and apps that need new ads all the time. Prices are in US dollars, and you can pay in dollars or naira. These are launch prices that will go up later.</p></div>
+<p class="ngn" id="ngn" hidden><button class="btn l" id="cur" aria-pressed="false">Show prices in naira</button><span id="rate" hidden></span></p>
 <div class="plans">
-<article><span class="tag">Launch price</span><h3>One week</h3><p class="who">Try us on one product</p><p class="price">$200<small>one time</small></p>
+<article><span class="tag">Launch price</span><h3>One week</h3><p class="who">Try us on one product</p><p class="price" data-usd="200"><span>$200</span><small>one time</small></p>
 <ul><li><b>3 videos:</b> one new ad, cut with 3 different openings</li><li><b>3 designs</b> for feed or story ads</li><li>One round of changes</li></ul><a class="btn" href="#support" data-plan="One week, $200">Book a week</a></article>
-<article class="main"><span class="tag">Launch price</span><h3>Monthly</h3><p class="who">3 new videos every week, so you always have something to test</p><p class="price">$700<small>a month</small></p>
+<article class="main"><span class="tag">Launch price</span><h3>Monthly</h3><p class="who">3 new videos every week, so you always have something to test</p><p class="price" data-usd="700"><span>$700</span><small>a month</small></p>
 <ul><li><b>12 videos:</b> 4 new ads, each cut with 3 different openings</li><li><b>12 designs</b> for feed or story ads</li><li>Vertical and square sizes</li><li>Two rounds of changes on each new ad</li><li>$100 less than booking four single weeks</li></ul><a class="btn" href="#support" data-plan="Monthly, $700 a month">Start monthly</a></article>
-<article><span class="tag">Launch price</span><h3>Designs only</h3><p class="who">Image ads for your store</p><p class="price">$200<small>a month</small></p>
+<article><span class="tag">Launch price</span><h3>Designs only</h3><p class="who">Image ads for your store</p><p class="price" data-usd="200"><span>$200</span><small>a month</small></p>
 <ul><li><b>12 designs</b> a month, 3 every week</li><li>Vertical and square sizes</li><li>One round of changes</li></ul><a class="btn" href="#support" data-plan="Designs only, $200 a month">Start designs</a></article>
 </div>
-<div class="same"><p><b>Videos up to 20 seconds</b>Script, AI film shots, voice, music and sound are included.</p><p><b>Paid before work starts</b>Monthly plans renew each month. Cancel any time before the next one.</p><p><b>Need one bigger film?</b>Tell us about it and we'll send a separate price.</p></div>
+<div class="same"><p><b>Videos up to 20 seconds</b>Script, AI film shots, voice, music and sound are included.</p><p><b>Paid before work starts</b>Pay in dollars or naira. Monthly plans renew each month, and you can cancel any time before the next one. <a href="pay.html">Pay an invoice</a></p><p><b>Need one bigger film?</b>Tell us about it and we'll send a separate price.</p></div>
 </div></section>
 
 <style>
@@ -195,7 +197,7 @@ details{border-top:2px solid var(--ink);padding:4px 0}details:last-of-type{borde
 <p class="mini">Your message opens in the app you choose, already written, and you press send there. This website doesn't store it.</p>
 </form></div>
 <div><h2>Common questions</h2><div style="margin-top:24px">
-<details open><summary>How much does an ad cost?</summary><p>One week is $200, monthly is $700 and designs only is $200 a month, all in US dollars. A bigger film gets its own fixed price before anything starts.</p></details>
+<details open><summary>How much does an ad cost?</summary><p>One week is $200, monthly is $700 and designs only is $200 a month, all in US dollars. You can pay in naira too. A bigger film gets its own fixed price before anything starts.</p></details>
 <details><summary>What does "3 different openings" mean?</summary><p>The first seconds decide if people keep watching. We make one ad, then change how it starts in each version, so you can run all three and see which one your customers stop for.</p></details>
 <details><summary>Do you run the ads for me?</summary><p>No. We make the videos and designs, and you or your ads manager run them. No one can promise sales from an ad, so we don't.</p></details>
 <details><summary>Is the footage AI?</summary><p>Yes. The film shots are made with AI. The script, app screens, labels, edit and sound are then designed and checked by a person. We label AI content when we post it.</p></details>
@@ -209,7 +211,7 @@ details{border-top:2px solid var(--ink);padding:4px 0}details:last-of-type{borde
 </div></div></section>
 </main>
 
-<footer class="dark"><div class="in"><a class="logo" href="#home">Studio Rhys</a><a data-wa>WhatsApp</a><a href="https://www.instagram.com/vincentrhys.studio/" target="_blank" rel="noopener">Instagram</a><a id="fm"></a><a href="track.html">My project</a><a href="#support">Support</a></div><p class="in" style="font-size:15px;color:#d9c5b9;padding-top:8px">© 2026 Studio Rhys. Please ask before you copy or reuse any video on this site.</p></footer>
+<footer class="dark"><div class="in"><a class="logo" href="#home">Studio Rhys</a><a data-wa>WhatsApp</a><a href="https://www.instagram.com/vincentrhys.studio/" target="_blank" rel="noopener">Instagram</a><a id="fm"></a><a href="track.html">My project</a><a href="pay.html">Pay an invoice</a><a href="#support">Support</a></div><p class="in" style="font-size:15px;color:#d9c5b9;padding-top:8px">© 2026 Studio Rhys. Please ask before you copy or reuse any video on this site.</p></footer>
 
 <script>
 {
@@ -241,6 +243,9 @@ all('[data-v]').forEach(b=>b.onclick=()=>{big.poster=`v/${b.dataset.v}.jpg`;big.
 $('shut').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>{big.pause();big.removeAttribute('src');big.load()};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)loop.play().catch(()=>{});
 
+{let R=0,on=false;const N=n=>'\u20a6'+(Math.ceil(n*R/1000)*1000).toLocaleString('en-NG');
+const cur=()=>{all('.price').forEach(p=>{const u=+p.dataset.usd;p.firstElementChild.textContent=on?N(u):'$'+u;p.classList.toggle('n',on)});$('cur').textContent=on?'Show prices in US dollars':'Show prices in naira';$('cur').setAttribute('aria-pressed',on);$('rate').hidden=!on};
+fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{R=d.rates&&d.rates.NGN;if(!(R>100))return;$('rate').innerHTML='About, at $1 = \u20a6'+Math.round(R).toLocaleString('en-NG')+' today. Your invoice shows the exact naira total. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>';$('ngn').hidden=false}).catch(()=>{});$('cur').onclick=()=>{on=!on;cur()}}
 all('[data-wa]').forEach(a=>{if(WHATSAPP){a.href='https://wa.me/'+WHATSAPP;a.target='_blank';a.rel='noopener'}});
 if(!WHATSAPP){const w=document.querySelector('.ways [data-wa]');w.href='mailto:'+EMAIL;w.querySelector('h3').textContent='Email';w.querySelector('span').textContent=EMAIL;w.querySelector('svg').innerHTML=document.querySelector('.ways a[href="#support"] svg').innerHTML;document.querySelector('.ways a[href="#support"] svg').innerHTML='<circle cx="22" cy="22" r="17"/><path d="M16.500 17.500a5.500 5.500 0 1 1 8 5c-2 1-2.500 2-2.500 4" stroke="#f4571f"/><circle cx="22" cy="31.500" r="1" fill="#f4571f" stroke="#f4571f"/>';all('footer [data-wa]').forEach(e=>e.hidden=true);$('bywa').hidden=true}
 $('fm').href='mailto:'+EMAIL;$('fm').textContent=EMAIL;
