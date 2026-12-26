@@ -66,7 +66,7 @@ header .btn{min-height:44px;padding:6px 20px;white-space:nowrap}
 
 <style>
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:32px}.top p{max-width:46ch;color:#e9d9cf}
-.belt{overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);cursor:grab}.belt::-webkit-scrollbar{display:none}
+.belt{overflow-x:auto;scrollbar-width:none;margin-inline:calc(50% - 50vw)}#work{overflow-x:clip}.belt::-webkit-scrollbar{display:none}
 .reel{display:flex;width:max-content;gap:18px;padding:4px 0 8px}
 .reel button{flex:none;width:clamp(190px,21vw,270px);padding:0;border:0;background:none;text-align:left}
 .reel .pic{position:relative;display:block;overflow:hidden;border-radius:20px;aspect-ratio:9/16;background:#33241c}
@@ -228,7 +228,7 @@ const half=()=>$('ads').children[list.length].offsetLeft-$('ads').children[0].of
 const wrap=()=>{const h=half();if(belt.scrollLeft>=h)belt.scrollLeft-=h;else if(belt.scrollLeft<=0&&busy)belt.scrollLeft+=h;pos=belt.scrollLeft};
 const roll=t=>{const dt=Math.min(50,t-last);last=t;if(!held&&!document.hidden&&t>busy&&!$('player').open){if(Math.abs(pos-belt.scrollLeft)>2)pos=belt.scrollLeft;pos+=dt*.045;const h=half();if(pos>=h)pos-=h;belt.scrollLeft=pos}requestAnimationFrame(roll)};requestAnimationFrame(roll);
 const rest=ms=>{busy=performance.now()+ms};
-belt.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&rest(1e9));belt.addEventListener('pointerleave',()=>rest(300));belt.addEventListener('focusin',()=>rest(1e9));belt.addEventListener('focusout',()=>rest(300));
+belt.addEventListener('focusin',e=>e.target.matches(':focus-visible')&&rest(1e9));belt.addEventListener('focusout',()=>rest(300));
 for(const n of['touchstart','wheel'])belt.addEventListener(n,()=>rest(3500),{passive:true});belt.addEventListener('touchend',()=>{rest(2500);setTimeout(wrap,1200)},{passive:true});
 const paint=()=>{$('hold').textContent=held?'Play':'Pause';all('.reel video').forEach(v=>held?v.pause():v.want&&v.play().catch(()=>{}))};$('hold').onclick=()=>{held=!held;busy=0;paint()};paint();
 const hop=d=>{const w=($('ads').children[1].offsetLeft-$('ads').children[0].offsetLeft)*2,h=half();if(d<0&&belt.scrollLeft<w)belt.scrollLeft+=h;if(d>0&&belt.scrollLeft>h)belt.scrollLeft-=h;rest(2500);belt.scrollBy({left:d*w,behavior:calm?'auto':'smooth'})};$('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);
