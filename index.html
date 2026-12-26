@@ -218,7 +218,7 @@ const WHATSAPP = '';                       // digits with country code, no plus,
 const EMAIL = 'vcclips.studio@gmail.com';
 
 const $=i=>document.getElementById(i), all=s=>[...document.querySelectorAll(s)];
-const ads=[['padiyo','Padiyo','Card game app'],['jauntivo','Jauntivo','Travel app'],['zapollo','Zapollo','Cold brew coffee'],['quillowe','Quillowe','Invoicing app'],['repvanta','Repvanta','Workout app']];
+const ads=[['snoutero','Snoutero','Dog food'],['jauntivo','Jauntivo','Travel app'],['krakkado','Krakkado','Chilli sauce'],['zapollo','Zapollo','Cold brew coffee'],['keyvello','Keyvello','Home finding app'],['quillowe','Quillowe','Invoicing app'],['lumelune','Lumelune','Night skincare'],['repvanta','Repvanta','Workout app'],['padiyo','Padiyo','Card game app']];
 const more=[['made-zapollo','How we made Zapollo','Behind the scenes'],['made-jauntivo','How we made Jauntivo','Behind the scenes'],['newyear','Happy New Year 2027','Studio greeting']];
 const card=([f,t,s],copy)=>`<button data-v="${f}" aria-label="Play ${t}, ${s}, with sound"${copy?' tabindex="-1" aria-hidden="true"':''}><span class="pic"><video src="v/${f}-p.mp4" poster="v/${f}.jpg" muted loop playsinline preload="none"></video></span><b>${t}</b><small>${s}</small></button>`;
 const list=[...ads,...more];$('ads').innerHTML=list.map(x=>card(x)).join('')+list.map(x=>card(x,1)).join('');
