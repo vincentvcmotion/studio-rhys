@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My project | Studio Rhys</title>
+<meta name="description" content="Studio Rhys clients can see which stage their ad is on, what comes next and when it's due.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.png"><meta name="theme-color" content="#f4571f">
+<style>
+@font-face{font-family:Condensed;src:url(x.woff2);font-weight:1 1000;font-style:italic;font-display:swap}
+@font-face{font-family:Sofia;src:url(s.woff2);font-weight:1 1000;font-display:swap}
+:root{color-scheme:light;--or:#f4571f;--ink:#1b120d;--ye:#ffc04a;--wh:#fffdfb;--dim:#6b5a50;--line:#1b120d26}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--wh);color:var(--ink);font:17px/1.55 Sofia,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2{font:italic 900 clamp(44px,7vw,76px)/.95 Condensed,Impact,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,56px)}h3{font-weight:800;font-size:21px;line-height:1.25}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;border-radius:999px;background:var(--ink);color:var(--wh);font-weight:750;text-decoration:none}
+.btn.y{background:var(--ye);color:var(--ink)}.btn.l{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.dark :focus-visible{outline-color:var(--ye)}
+.dark{background:var(--ink);color:var(--wh)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--or);padding:10px max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:clamp(12px,3vw,32px)}
+.logo{font:italic 900 32px/1 Condensed,Impact,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+header a:not(.logo,.btn){text-decoration:none;font-weight:700;padding:11px 0}header a:not(.logo,.btn):hover{text-decoration:underline;text-underline-offset:5px}
+header .btn{min-height:44px;padding:6px 20px;white-space:nowrap}
+@media(max-width:620px){header .m{display:none}}
+</style>
+<style>
+body{display:flex;flex-direction:column;min-height:100vh}main{flex:1}
+.hero{background:var(--or);padding-block:clamp(36px,5vw,72px)}.hero p{font-size:19px;font-weight:560;max-width:52ch;margin-top:16px}
+form{margin-top:28px;max-width:640px}label{display:block;font-weight:750;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row input{flex:1 1 280px;min-height:56px;padding:12px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 19px/1 Sofia,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.row input::placeholder{color:#7a685d;font-weight:560}#err{min-height:1.6em;font-weight:700;font-size:17px;margin-top:12px}
+.ex{background:var(--ink);color:var(--wh);padding:12px max(5vw,18px)}.ex .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}.ex button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:10px 0;font-weight:700}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px 48px}.sum>div:first-child{flex:1 1 440px}
+.when{background:var(--ink);color:var(--wh);border-radius:22px;padding:20px 26px;min-width:230px}.when b{display:block;font:italic 900 46px/1 Condensed,Impact,sans-serif;margin-top:6px;color:var(--ye)}
+.who{font-weight:700!important;margin:0 0 12px!important}
+.need{background:var(--ye)}.need .in{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}.need.band{padding-block:28px}.need p{max-width:62ch;margin-top:4px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:36px}
+.steps li{position:relative;padding:52px 14px 0 0}
+.steps li::before{content:"";position:absolute;top:16px;left:0;right:0;height:4px;background:#1b120d26}.steps li:last-child::before{right:calc(100% - 36px)}
+.steps li.done::before{background:var(--ink)}
+.dot{position:absolute;top:0;left:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--wh);border:3px solid #a8978c}.dot svg{width:18px;height:18px}
+.done .dot{background:var(--ink);border-color:var(--ink)}.now .dot{background:var(--or);border-color:var(--ink);box-shadow:0 0 0 6px #ffc04a}
+.steps h3{font-size:19px}.steps small{display:block;font-size:15px;color:var(--dim);margin-top:3px;line-height:1.4}.now h3{font-weight:900}.now small{color:var(--ink);font-weight:650}
+.todo h3{color:var(--dim)}
+@media(max-width:940px){.steps{grid-template-columns:minmax(0,1fr)}.steps li,.steps li:last-child{padding:4px 0 26px 58px;min-height:66px}.steps li::before{top:0;bottom:0;left:16px;right:auto;width:4px;height:auto}.steps li:last-child::before{display:none}}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,6vw,84px);align-items:start}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.items{margin-top:26px}.item{padding:18px 0;border-top:2px solid #fffdfb40}.item .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;align-items:baseline}.item span{color:#e9d9cf}
+.bar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.bar i{height:10px;border-radius:9px;background:#fffdfb2e}.bar i.f{background:var(--ye)}.bar i.c{background:var(--or)}
+.item a{display:inline-block;padding:10px 0 0;font-weight:750;color:var(--ye)}
+.log{list-style:none;margin-top:26px}.log li{padding:16px 0;border-top:2px solid #fffdfb40}.log time{display:block;font-size:15px;color:#e9d9cf}
+.help{background:var(--wh)}.help .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer{padding:26px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer .logo{font-size:28px}footer a{padding:10px 0}
+@media print{header,footer,.help{display:none}}
+</style>
+<header><nav class="in" aria-label="Main">
+<a class="logo" href="./#home">Studio Rhys</a>
+<a class="m" href="./#work">Work</a><a class="m" href="./#plans">Plans</a><a class="m" href="track.html" aria-current="page">My project</a><a href="./#support">Support</a>
+<a class="btn" href="./#contact">Start a project</a>
+</nav></header>
+<main id="gate">
+<section class="hero band"><div class="in"><h1>See where your ad is</h1>
+<p>Every paid project gets its own private page. It shows the stage we're on, what comes next, and when we need you.</p>
+<form id="f" novalidate><label for="code">Your project code</label><div class="row"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RHYS-00000-00000-00000" aria-describedby="err"><button class="btn">Open my project</button></div><p id="err" role="status"></p></form></div></section>
+<section class="band"><div class="in two" style="align-items:center"><div><h2>Not a client yet?</h2><p style="margin-top:14px;font-size:19px;max-width:48ch">Open the example to see the page you'd get, from the first script to the final files.</p></div><div class="row"><button class="btn y" id="ex">See an example</button><a class="btn l" href="./#plans">Look at the plans</a></div></div></section>
+</main>
+<main id="proj" hidden></main>
+<footer class="dark"><div class="in"><a class="logo" href="./#home">Studio Rhys</a><a href="https://www.instagram.com/vincentrhys.studio/" target="_blank" rel="noopener">Instagram</a><a href="mailto:vcclips.studio@gmail.com">vcclips.studio@gmail.com</a><a href="./#support">Support</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S=[['Brief','We have your product, your goal and your dates.','We have your brief'],['Script','We write the idea and every line. You approve it.','We\'re writing your script'],['Look','You see the style and key pictures before we film.','We\'re designing the look'],['AI film shots','We make and choose the scenes.','We\'re making the film shots'],['Edit and sound','Cuts, voice, music, effects and your product on screen.','We\'re editing your ad'],['Your review','You watch it and send your notes.','Your ad is ready to watch'],['Final files','Your finished files, ready to post.','Your final files are ready']];
+const day=(d,o)=>{const x=new Date(d+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('en-GB',o||{weekday:'short',day:'numeric',month:'short'})};
+const tick='<svg viewBox="0 0 18 18" fill="none" stroke="#fffdfb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 9.500l3.500 3.500 7.500-8"/></svg>';
+const link=u=>/^https:\/\//.test(u||'')?esc(u):'';
+function show(p,example){
+  const n=Math.max(0,Math.min(6,p.stage)),fin=!!p.finished,dates=p.dates||[];
+  $('proj').innerHTML=(example?`<div class="ex"><div class="in"><span><b>This is an example.</b> Zapollo is an invented brand.</span><button id="out">Close the example</button></div></div>`:'')+
+  `<section class="hero band"><div class="in sum"><div><p class="who">${esc(p.client)}, ${esc(p.plan)}</p><h1 tabindex="-1" id="ttl">${fin?'Your project is finished':esc(p.title||S[n][2])}</h1>${p.note?`<p>${esc(p.note)}</p>`:''}</div>${p.due?`<div class="when"><span>${esc(p.dueLabel||(n<5?'Ready for your review':n===5?'Send your notes by':'Delivered'))}</span><b>${day(p.due)}</b></div>`:''}</div></section>`+
+  (p.need?`<section class="need band"><div class="in"><div><h3>We need you: ${esc(p.need.title)}</h3><p>${esc(p.need.text)}</p></div>${link(p.need.link)?`<a class="btn" href="${link(p.need.link)}" target="_blank" rel="noopener">${esc(p.need.button||'Open')}</a>`:''}</div></section>`:'')+
+  `<section class="band"><div class="in"><h2>Stage ${n+1} of 7</h2><ol class="steps">${S.map((s,i)=>{const st=i<n||fin?'done':i===n?'now':'todo',w=st==='done'?'Done':st==='now'?'Happening now':'Coming up';return `<li class="${st}"${st==='now'?' aria-current="step"':''}><span class="dot">${st==='done'?tick:''}</span><h3>${s[0]}</h3><small>${w}${dates[i]?(st==='done'?', ':st==='now'?', until ':', ')+day(dates[i],{day:'numeric',month:'short'}):''}</small><small>${s[1]}</small></li>`}).join('')}</ol></div></section>`+
+  `<section class="band dark"><div class="in two"><div><h2>What we're making</h2><div class="items">${(p.items||[]).map(x=>{const k=x.done?7:Math.max(0,Math.min(6,x.stage));return `<div class="item"><div class="t"><h3>${esc(x.name)}</h3><span>${x.done?'Finished':esc(S[k][0])}</span></div><div class="bar" aria-hidden="true">${S.map((_,i)=>`<i class="${i<k?'f':i===k?'c':''}"></i>`).join('')}</div>${link(x.link)?`<a href="${link(x.link)}" target="_blank" rel="noopener">${esc(x.linkText||'Watch it')}</a>`:''}</div>`}).join('')}</div></div>
+  <div><h2>Latest updates</h2><ul class="log">${(p.log||[]).map(l=>`<li><time datetime="${esc(l.date)}">${day(l.date)}</time>${esc(l.text)}</li>`).join('')}</ul></div></div></section>`+
+  `<section class="band help"><div class="in"><div><h2>Something to tell us?</h2><p style="margin-top:10px;max-width:52ch">Send your notes with the time in the video, like 0:07, so we change the right moment.</p></div><div class="row"><a class="btn" href="./#support">Send a message</a>${example?'':'<button class="btn l" id="bye">Close this page</button>'}</div></div></section>`;
+  $('gate').hidden=true;$('proj').hidden=false;scrollTo(0,0);$('ttl').focus({preventScroll:true});document.title=(example?'Example project':esc(p.client))+' | Studio Rhys';
+  if($('out'))$('out').onclick=close;if($('bye'))$('bye').onclick=close;
+}
+const close=()=>{history.replaceState(null,'',location.pathname);$('proj').hidden=true;$('proj').innerHTML='';$('gate').hidden=false;$('code').value='';$('err').textContent='';document.title='My project | Studio Rhys';scrollTo(0,0)};
+const example=()=>{const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};show({client:'Zapollo Cold Brew',plan:'One week plan',stage:4,note:'The film shots are chosen. Now we\'re adding your can, the voice and the sound.',due:D(2),dates:[D(-4),D(-3),D(-2),D(-1),D(1),D(2),D(4)],
+  items:[{name:'Video 1: opens on the 3pm yawn',stage:4},{name:'Video 2: opens on the can',stage:4},{name:'Video 3: opens on the ice',stage:3},{name:'3 designs for feed and stories',stage:2}],
+  log:[{date:D(0),text:'Your real label is on the can in every shot.'},{date:D(-1),text:'All film shots are chosen. The ice scene came out best.'},{date:D(-2),text:'You approved the look: warm orange, late afternoon light.'},{date:D(-3),text:'You approved the script.'}]},true)};
+/* Each project is stored locked. Only the client's code can open it, and the code is never saved here. */
+const enc=new TextEncoder(),sha=s=>crypto.subtle.digest('SHA-256',enc.encode(s)),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const clean=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^RHYS/,'');
+async function open(raw){
+  const c=clean(raw);if(!c){$('err').textContent='Type the code we sent you.';$('code').focus();return}
+  if(c.length!==15){$('err').textContent='That code looks too short or too long. It has 15 letters and numbers after RHYS.';$('code').focus();return}
+  $('err').textContent='Opening…';
+  let all;try{const r=await fetch('projects.json',{cache:'no-store'});if(!r.ok)throw 0;all=await r.json()}catch{$('err').textContent='We couldn\'t load your project. Check your internet and try again.';return}
+  try{const id=[...new Uint8Array(await sha('id|'+c))].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join(''),e=all[id];
+    if(!e){$('err').textContent='We don\'t know that code. Check it, or message us and we\'ll send it again.';$('code').focus();return}
+    const key=await crypto.subtle.importKey('raw',await sha('key|'+c),'AES-GCM',false,['decrypt']);
+    show(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.data)))));
+  }catch{$('err').textContent='We couldn\'t open that project. Please message us.'}
+}
+$('f').onsubmit=e=>{e.preventDefault();open($('code').value)};$('ex').onclick=()=>{location.hash='example'};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='example')example();else if(h)open(h);else if(!$('proj').hidden)close()};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
