@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Studio inbox</title>
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Condensed;src:url(x.woff2);font-weight:1 1000;font-style:italic}@font-face{font-family:Sofia;src:url(s.woff2);font-weight:1 1000}
+:root{color-scheme:light;--or:#f4571f;--ink:#1b120d;--ye:#ffc04a;--wh:#fffdfb;--dim:#6b5a50}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--wh);color:var(--ink);font:16px/1.5 Sofia,system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{background:var(--or);padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}h1{font:italic 900 34px/1 Condensed,Impact,sans-serif;margin:0 auto 0 0}#cp{min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:700}header a{color:var(--ink);font-weight:700;padding:10px 0}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr)}
+#list{border-right:2px solid var(--ink);overflow-y:auto}#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1.5px solid #1b120d26;background:none;padding:15px 18px}#list button[aria-current]{background:var(--ye)}
+#list b{display:flex;justify-content:space-between;gap:10px}#list small{color:var(--dim);font-size:14px;font-weight:500;white-space:nowrap}#list button[aria-current] small{color:#4a3312}#list p{margin:3px 0 0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.new::before{content:"";width:11px;height:11px;border-radius:50%;background:#c2210c;flex:none;align-self:center}.new{justify-content:flex-start!important}.new small{margin-left:auto}
+#talk{display:flex;flex-direction:column;min-height:0}.who{padding:14px 18px;border-bottom:2px solid var(--ink);display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}.who b{font-size:19px}.who span{color:var(--dim);overflow-wrap:anywhere}
+#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}.m{max-width:min(76%,60ch);padding:11px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}.you{align-self:flex-start;background:#f3e6dc}.bot{align-self:flex-end;border:2px dashed #1b120d55;color:var(--dim)}.studio{align-self:flex-end;background:var(--ink);color:var(--wh)}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 10px}.quick button{flex:none;min-height:44px;padding:6px 16px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:650;font-size:15px}
+form{display:flex;gap:8px;padding:12px 18px;border-top:2px solid var(--ink)}form input{flex:1;min-height:50px;border:2px solid var(--ink);border-radius:99px;padding:8px 18px;font-size:16px;background:#fff}form button{min-height:50px;border:0;border-radius:99px;background:var(--ink);color:var(--wh);font-weight:750;padding:8px 24px}
+#away{background:#fff4d8;border-top:2px solid var(--ink);padding:12px 18px}#away a{color:var(--ink);font-weight:700}#st{font-weight:700}form button:disabled{opacity:.6}#none{margin:auto;padding:32px;max-width:44ch;text-align:center}#none b{font:italic 900 36px/1 Condensed,Impact,sans-serif;display:block;margin-bottom:10px}#back{display:none}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}#list{border:0}main.open #list{display:none}main:not(.open) #talk{display:none}#back{display:inline-block;border:0;background:var(--ink);color:var(--wh);border-radius:99px;min-height:44px;padding:6px 16px;font-weight:700}}
+</style>
+</head>
+<body>
+<header><h1>Studio inbox</h1><span id="st" role="status"></span><button id="cp" hidden></button><a href="index.html">Open the website</a></header>
+<main id="m"><nav id="list" aria-label="Conversations"></nav>
+<section id="talk"><div id="none"><b>No messages yet</b>Open the website, write something in the chat, then come back here to answer it. In this preview, messages stay in this browser only.</div>
+<div class="who" id="who" hidden><button id="back">Back</button><b id="nm"></b><span id="em"></span></div><div id="log" role="log" hidden></div><div class="quick" id="quick" hidden></div>
+<div id="away" role="status" hidden><span id="awt"></span> <a id="mailit" target="_blank" rel="noopener">Open the email in studio Gmail</a></div><form id="f" hidden><input id="t" aria-label="Your reply" placeholder="Write your reply" autocomplete="off"><button>Send</button></form></section></main>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbxQJsKycuEGuRu7ndSDaunpU_ztgj-XG-g5vI7db8_CaXJmULA87LfNz9Mz_zJJ-gHa/exec',LIVE=/^https?:/.test(API),KEY='sr-chats-v1',KK='sr-inbox-key',$=i=>document.getElementById(i);
+let cur=null,chats={},key='',away=null,timer;
+try{key=localStorage.getItem(KK)||''}catch{}
+{const h=new URLSearchParams(location.hash.slice(1));if(h.get('k')){key=h.get('k');try{localStorage.setItem(KK,key)}catch{}}if(h.get('c'))cur=h.get('c');if(location.hash)history.replaceState(null,'',location.pathname)}
+const local=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+const save=()=>{if(!LIVE)try{localStorage.setItem(KEY,JSON.stringify(chats))}catch{}};
+const call=async b=>{const r=await fetch(API,{method:'POST',body:JSON.stringify({...b,key})});return r.json()};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;return e};
+const Q=[['Thanks, looking now','Thanks for this. I\'m looking at your product now and I\'ll come back to you here.'],['Ask for photos','Could you send a clear photo of the product from the front, and your logo? A link is fine.'],['Who buys it?','Who usually buys it, and what makes them pick you over the others?'],['When do you need it?','When do you need the first episode? I\'ll send the dates in writing.']];
+const when=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const title=c=>c.name||(c.email?c.email.split('@')[0]:'New visitor');
+const news=()=>[...new Set(Object.values(chats).filter(c=>c.news&&c.email).map(c=>c.email))];
+const none=(b,t)=>{$('none').textContent='';$('none').append(el('b','',b),t)};
+const see=c=>{if(c.seen!==c.msgs.length){c.seen=c.msgs.length;save();if(LIVE)call({do:'seen',id:c.id}).catch(()=>{})}};
+let last='';
+function draw(force){
+  const sig=JSON.stringify([chats,cur,away]);if(!force&&sig===last)return;last=sig;
+  const k=news().length;$('cp').hidden=!k;$('cp').textContent=`Copy news list (${k})`;
+  const list=Object.values(chats).filter(c=>c.msgs&&c.msgs.length).sort((x,y)=>y.t-x.t),L=$('list');L.textContent='';
+  for(const c of list){const b=el('button','','');const l=c.msgs.at(-1),h=el('b',c.msgs.slice(c.seen||0).some(m=>m.who==='you')&&c.id!==cur?'new':'','');h.append(el('span','',title(c)),el('small','',when(c.t)));b.append(h,el('p','',(l.who==='you'?'':l.who==='bot'?'Automatic: ':'You: ')+l.text));if(c.id===cur)b.setAttribute('aria-current','true');b.onclick=()=>{cur=c.id;away=null;see(c);$('m').classList.add('open');draw(1)};L.append(b)}
+  const c=chats[cur];for(const i of['who','log','quick','f'])$(i).hidden=!c;$('none').hidden=!!c;
+  $('away').hidden=!(c&&away&&away.id===cur);
+  if(list.length&&!c)none('Pick a conversation','Choose one from the list to read it and reply.');
+  if(!list.length&&LIVE&&key)none('No messages yet','When someone writes in the website chat, it shows up here and you get an email.');
+  if(!c)return;$('m').classList.add('open');
+  if(!$('away').hidden){const a=$('mailit');$('awt').textContent=c.email?'They\'re not on the page right now. Send it by email too:':'They\'re not on the page and left no email. They\'ll see this when they come back in the same browser.';a.hidden=!c.email;a.href='https://mail.google.com/mail/?authuser=vcclips.studio@gmail.com&view=cm&fs=1&to='+encodeURIComponent(c.email||'')+'&su='+encodeURIComponent('Your message to Studio Rhys')+'&body='+encodeURIComponent(away.text+'\n\nVincent, Studio Rhys')}
+  $('nm').textContent=title(c);$('em').textContent=[c.email||'No email yet',c.brand,c.order&&'Order: '+c.order,c.email&&(c.news?'Said yes to news':'No news emails')].filter(Boolean).join('  ·  ');
+  const G=$('log'),n=c.msgs.length;G.textContent='';for(const m of c.msgs)G.append(el('div','m '+m.who,m.text));G.scrollTop=1e6;
+}
+async function load(){
+  if(!LIVE){chats=local();if(chats[cur]&&!document.hidden)see(chats[cur]);draw();return}
+  clearTimeout(timer);
+  if(!key){none('Open your inbox link','Use the private link in the email called "Your Studio Rhys inbox link". You only need it once on each device.');return}
+  try{const d=await call({do:'inbox'});
+    if(d.error==='key'){key='';try{localStorage.removeItem(KK)}catch{}chats={};draw(1);none('That link didn\'t work','Open the newest email called "Your Studio Rhys inbox link" and use the link there.');return}
+    if(d.chats){chats=Object.fromEntries(d.chats.map(c=>[c.id,c]));if(chats[cur]&&!document.hidden)see(chats[cur]);draw();$('st').textContent=''}
+  }catch{$('st').textContent='Offline. Trying again.'}
+  timer=setTimeout(load,document.hidden?60000:8000);
+}
+Q.forEach(([l,t])=>{const b=el('button','',l);b.type='button';b.onclick=()=>{$('t').value=t;$('t').focus()};$('quick').append(b)});
+$('f').onsubmit=async e=>{e.preventDefault();const text=$('t').value.trim(),c=chats[cur];if(!text||!c)return;
+  if(!LIVE){c.msgs.push({who:'studio',text,at:Date.now()});c.t=Date.now();c.seen=c.msgs.length;save();$('t').value='';draw(1);return}
+  const b=$('f').lastElementChild,id=cur;b.disabled=true;b.textContent='Sending';$('st').textContent='';
+  if($('t').dataset.x!==text){$('t').dataset.x=text;$('t').dataset.m=Math.random().toString(36).slice(2,14)}
+  try{const d=await call({do:'reply',id,text,m:$('t').dataset.m});if(!d.ok)throw 0;$('t').value='';$('t').dataset.x='';away=d.away?{id,text}:null;await load()}catch{$('st').textContent='Not sent. Press Send to try again.'}
+  b.disabled=false;b.textContent='Send';
+};
+$('cp').onclick=()=>{navigator.clipboard.writeText(news().join(', ')).then(()=>$('cp').textContent='Copied',()=>$('cp').textContent='Could not copy')};
+$('back').onclick=()=>{cur=null;away=null;$('m').classList.remove('open');draw(1)};
+addEventListener('storage',e=>{if(!LIVE&&e.key===KEY)load()});document.addEventListener('visibilitychange',()=>!document.hidden&&load());load();
+}
+</script>
+</body>
+</html>

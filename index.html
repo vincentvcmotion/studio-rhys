@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio Rhys</title>
-<meta name="description" content="Studio Rhys makes short video ads for brands, products and apps, new or already selling. AI film shots, motion graphics, voice-over and sound design.">
+<meta name="claude:search" content="The Studio Rhys website: a video ad studio that turns products into characters with a new episode every week. Visitors meet the cast, watch concept ads with sound, see plans and prices, and open a chat panel to talk to the studio. Bold orange, yellow and black with condensed italic headlines.">
+<meta name="description" content="Studio Rhys turns your product into a character with a new episode every week. Short AI video ads for brands, products and apps, finished by an editor.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://studio-rhys.onrender.com/">
-<meta property="og:title" content="Studio Rhys: ads for brands, products and apps">
-<meta property="og:description" content="Short video ads with AI film shots, motion graphics, voice and sound.">
+<meta property="og:title" content="Studio Rhys: we give your product a life">
+<meta property="og:description" content="Your product becomes a character, with a new episode every week.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://studio-rhys.onrender.com/"><meta property="og:image" content="https://studio-rhys.onrender.com/share.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f4571f">
 <style>
@@ -42,8 +43,8 @@ header .btn{min-height:44px;padding:6px 20px;white-space:nowrap}
 </style>
 <header><nav class="in" aria-label="Main">
 <a class="logo" href="#home">Studio Rhys</a>
-<a class="m" href="#work">Work</a><a class="m" href="#offer">What we make</a><a class="m" href="#plans">Plans</a><a class="m" href="track.html">My project</a><a href="#support">Support</a>
-<a class="btn" href="#contact">Start a project</a>
+<a class="m" href="#cast">The cast</a><a class="m" href="#work">Work</a><a class="m" href="#plans">Plans</a><a class="m" href="track.html">My project</a><a href="#support">Support</a>
+<button class="btn" data-chat>Chat with us</button>
 </nav></header>
 
 <main id="home-view">
@@ -58,10 +59,42 @@ header .btn{min-height:44px;padding:6px 20px;white-space:nowrap}
 @media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.fan{height:80vw}.fan>*{width:45%}}
 </style>
 <section class="hero band" id="home"><div class="in">
-<div style="padding-bottom:clamp(8px,4vw,56px)"><h1>Ads for brands, products and apps</h1>
-<p>Short vertical ads for a product you already sell, or something new you're launching. Made with AI, finished by an editor. No camera crew needed.</p>
-<div class="cta"><a class="btn" href="#contact">Start a project</a><a class="btn l" href="#work">Watch the work</a></div></div>
-<div class="fan"><img src="v/zapollo.jpg" alt="An orange Zapollo cold brew can with ice flying around it"><img src="v/padiyo.jpg" alt="A grandmother in yellow pointing at the camera with the words Who's next"><video id="loop" src="v/jauntivo.mp4" poster="v/jauntivo.jpg" muted loop playsinline preload="metadata" aria-label="Jauntivo travel app ad, playing without sound"></video></div>
+<div style="padding-bottom:clamp(8px,4vw,56px)"><h1>We give your product a life</h1>
+<p>We turn what you sell into a character people want to see again, then bring you a new episode every week. Made with AI, finished by an editor.</p>
+<div class="cta"><button class="btn" data-chat="scene">Get a free first scene</button><a class="btn l" href="#cast">Meet the cast</a></div></div>
+<div class="fan"><img src="v/gulpotto.jpg" alt="A drooping houseplant holding its forehead beside a small cactus"><img src="v/sudsaro.jpg" alt="Two yellow socks with surprised faces meeting inside a washing machine"><video id="loop" src="v/twanglo-p.mp4" poster="v/twanglo.jpg" muted loop playsinline preload="metadata" aria-label="Colin, a piece of popcorn in an armchair between two teeth, playing without sound"></video></div>
+</div></section>
+
+<style>.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:32px}.top p{max-width:46ch;color:#e9d9cf}</style>
+<style>
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cast button{padding:0;border:0;background:none;text-align:left}
+.cast .pic{position:relative;display:block;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#33241c}
+.cast video{width:100%;height:100%;object-fit:cover;display:block;transition:scale .35s}.cast button:hover video{scale:1.04}
+.cast .pic::after{content:"Watch";position:absolute;right:12px;bottom:12px;background:var(--ye);color:var(--ink);font-weight:750;line-height:1;padding:11px 16px;border-radius:99px}
+.cast b{display:block;margin-top:16px;font:italic 900 40px/1 Condensed,Impact,sans-serif}.cast small{display:block;font-size:16px;line-height:1.45;color:#e9d9cf;margin-top:6px;max-width:32ch}
+@media(max-width:900px){.cast{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
+@media(max-width:480px){.cast b{font-size:32px}.cast small{font-size:15px}.cast .pic::after{right:8px;bottom:8px;padding:9px 13px;font-size:15px}}
+#season{background:var(--ye)}#season .lead{font-size:19px;max-width:56ch;margin-top:14px;font-weight:560}
+.eps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px 0 28px}
+.eps li{background:var(--wh);border-radius:20px;padding:22px}.eps b{font:italic 900 30px/1 Condensed,Impact,sans-serif;display:block;margin-bottom:10px}
+.eps li:last-child{background:var(--or)}
+@media(max-width:900px){.eps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.eps{grid-template-columns:minmax(0,1fr)}}
+.free{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;border-top:2px solid var(--ink);padding-top:28px}.free>div:first-child{flex:1 1 380px}.free p{max-width:58ch;margin-top:6px}
+</style>
+<section class="band dark" id="cast"><div class="in">
+<div class="top"><h2>Meet the cast</h2><p>These four live in our own concept ads, for brands we made up. Yours would live in your product.</p></div>
+<div class="cast" id="castlist"></div>
+</div></section>
+<section class="band" id="season"><div class="in"><h2>Not one ad. A whole season.</h2>
+<p class="lead">One ad gets watched once. A character gets missed. Every week yours comes back with a new problem, and your product is always part of the story. Here's how a month with Colin could go.</p>
+<ol class="eps">
+<li><b>Week 1</b>Colin moves in between two teeth and puts up curtains.</li>
+<li><b>Week 2</b>He invites friends over. A sesame seed brings luggage.</li>
+<li><b>Week 3</b>Someone knocks. It's the toothbrush. Colin pretends to be out.</li>
+<li><b>Week 4</b>Eviction day. The floss is coming, and Colin has nowhere to hide.</li>
+</ol>
+<div class="free"><div><h3>Your product's first scene, free</h3><p>Show us what you sell. If we pick it, we make a short scene with your product as a character and send it to you privately. We choose two brands a week. No card, and no pressure to buy.</p></div><button class="btn" data-chat="scene">Show us your product</button></div>
 </div></section>
 
 <style>
@@ -92,6 +125,23 @@ dialog .btn{margin:12px auto 0;display:flex}
 <div class="grid" id="pics"></div>
 </div></section>
 <dialog id="still" aria-label="Design"><img id="bigpic" alt=""><button class="btn y" id="shut2">Close</button></dialog>
+<style>
+#order{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;background:var(--wh);color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:clamp(20px,4vw,34px)}
+#of{display:block;margin:0;padding:0}#oerr:empty{display:none}#order h2{font-size:clamp(34px,6vw,46px)}#order .pl{display:inline-block;background:var(--ye);border-radius:12px;padding:8px 14px;font-weight:750;margin-top:14px}
+#order label{display:block;font-weight:750;margin:13px 0 5px}#order input:not([type=checkbox],[type=radio]){width:100%;min-height:52px;padding:10px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 17px/1.3 Sofia,sans-serif}
+#order .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#order input[aria-invalid=true]{border-color:#b3200f}
+#order fieldset{border:0;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:4px 24px}#order legend{font-weight:750;padding:0}#order legend{margin-bottom:0}#order label.ck{display:flex;gap:12px;align-items:center;line-height:1.35;font-weight:550;margin:0;padding:10px 0;cursor:pointer}#order .ck input{width:22px;height:22px;flex:none;margin:0;min-height:0;accent-color:var(--or)}
+#order .news{margin-top:10px!important;border-top:1.5px solid #1b120d26}#order .cta{margin-top:12px}#order .btn{margin:0}#order small{display:block;font-size:15px;color:#6b5a50;margin-top:12px}#oerr{color:#9c1a0a;font-weight:700;margin-top:6px}
+@media(max-width:480px){#order .two{grid-template-columns:1fr}}
+</style>
+<dialog id="order" aria-labelledby="oh"><form id="of" novalidate><h2 id="oh">Where do we send your invoice?</h2><p class="pl" id="opl"></p>
+<label for="oem">Your email</label><input id="oem" type="email" autocomplete="email" inputmode="email" placeholder="you@brand.com"><p id="oerr" role="alert"></p>
+<div class="two"><div><label for="onm">Your name</label><input id="onm" autocomplete="name"></div><div><label for="obr">Brand or product link</label><input id="obr" autocomplete="organization"></div></div>
+<fieldset><legend>I want to pay in</legend><label class="ck"><input type="radio" name="cur" value="US dollars" checked>US dollars</label><label class="ck"><input type="radio" name="cur" value="Naira">Naira</label></fieldset>
+<label class="ck news"><input type="checkbox" id="onw">Send me new episodes, ideas and offers by email. I can stop them any time.</label>
+<div class="cta"><button class="btn">Request my invoice</button><button class="btn l" type="button" id="ox">Not now</button></div>
+<small>Nothing is charged now. We'll use your email to send the invoice and talk about this order. You only get news if you tick the box.</small></form>
+<div id="ok" hidden><h2>We've got it</h2><p id="okt" style="margin-top:14px"></p><div class="cta" style="margin-top:22px"><button class="btn" type="button" id="ogo">Open the chat</button><button class="btn l" type="button" id="oc">Close</button></div></div></dialog>
 <dialog id="player" aria-label="Video player"><video id="big" controls playsinline></video><button class="btn y" id="shut">Close</button></dialog>
 
 <style>
@@ -102,6 +152,7 @@ dialog .btn{margin:12px auto 0;display:flex}
 </style>
 <section class="band" id="offer"><div class="in"><h2>What we make</h2>
 <div class="list">
+<div><h3>Character series</h3><p>Your product becomes someone. We design the character, give it a voice, and write a new episode every week.</p></div>
 <div><h3>Fresh ads for brands already selling</h3><p>New videos for your best seller, a sale, a new flavour or a holiday, so your customers don't keep seeing the same ad.</p></div>
 <div><h3>Launch ads</h3><p>For a new product, app or feature. One clear idea that shows people what it is and why they'd want it.</p></div>
 <div><h3>App ads</h3><p>We open on the problem your users have, then show your real screens solving it.</p></div>
@@ -141,13 +192,13 @@ dialog .btn{margin:12px auto 0;display:flex}
 </style>
 <style>.ngn{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:-8px 0 28px}.ngn .btn{min-height:46px;padding:8px 20px}.ngn span{color:#e9d9cf;max-width:60ch}.price.n{font-size:clamp(36px,4vw,50px)}.was{margin-top:16px;font-size:16px;font-weight:650}.was s{font:italic 900 32px/1 Condensed,Impact,sans-serif;margin-right:8px;text-decoration-thickness:3px;text-decoration-color:#c8330a}.was+.price{margin-top:6px}.same a,.ngn a{text-underline-offset:4px}</style>
 <section class="band dark" id="plans"><div class="in">
-<div class="top"><h2>Fresh ads every week</h2><p>For DTC brands already selling online, and apps that need new ads all the time. Prices are in US dollars, and you can pay in dollars or naira. <span class="offer">Launch prices end on 31 January 2027. The crossed-out prices start on 1 February.</span></p></div>
+<div class="top"><h2>A new episode every week</h2><p>For brands already selling online, and apps that need new ads all the time. Prefer normal ads to a character? Same plans, same prices. Prices are in US dollars, and you can pay in dollars or naira. <span class="offer">Launch prices end on 31 January 2027. The crossed-out prices start on 1 February.</span></p></div>
 <p class="ngn" id="ngn" hidden><button class="btn l" id="cur" aria-pressed="false">Show prices in naira</button><span id="rate" hidden></span></p>
 <div class="plans">
-<article><span class="tag">33% off until 31 January</span><h3>One week</h3><p class="who">Try us on one product</p><p class="was"><s data-usd="300">$300</s>from 1 February</p><p class="price" data-usd="200" data-full="300"><span>$200</span><small>one time</small></p>
-<ul><li><b>3 videos:</b> one new ad, cut with 3 different openings</li><li><b>3 designs</b> for feed or story ads</li><li>One round of changes</li></ul><a class="btn" href="#support" data-plan="One week, $200" data-later="One week, $300">Book a week</a></article>
-<article class="main"><span class="tag">30% off until 31 January</span><h3>Monthly</h3><p class="who">3 new videos every week, so you always have something to test</p><p class="was"><s data-usd="1000">$1,000</s>from 1 February</p><p class="price" data-usd="700" data-full="1000"><span>$700</span><small>first month</small></p>
-<ul><li><b>12 videos:</b> 4 new ads, each cut with 3 different openings</li><li><b>12 designs</b> for feed or story ads</li><li>Vertical and square sizes</li><li>Two rounds of changes on each new ad</li><li id="save">$100 less than booking four single weeks</li></ul><a class="btn" href="#support" data-plan="Monthly, $700 for the first month" data-later="Monthly, $1,000 a month">Start monthly</a></article>
+<article><span class="tag">33% off until 31 January</span><h3>One week</h3><p class="who">Meet your character</p><p class="was"><s data-usd="300">$300</s>from 1 February</p><p class="price" data-usd="200" data-full="300"><span>$200</span><small>one time</small></p>
+<ul><li><b>3 videos:</b> one episode, cut with 3 different openings</li><li><b>3 designs</b> for feed or story ads</li><li>One round of changes</li></ul><a class="btn" href="#support" data-plan="One week, $200" data-later="One week, $300">Book a week</a></article>
+<article class="main"><span class="tag">30% off until 31 January</span><h3>Monthly</h3><p class="who">A full season for your character: a new episode every week</p><p class="was"><s data-usd="1000">$1,000</s>from 1 February</p><p class="price" data-usd="700" data-full="1000"><span>$700</span><small>first month</small></p>
+<ul><li><b>4 episodes</b> starring your character</li><li><b>12 videos:</b> each episode cut with 3 different openings</li><li><b>12 designs</b> for feed or story ads</li><li>Vertical and square sizes</li><li>Two rounds of changes on each new ad</li><li id="save">$100 less than booking four single weeks</li></ul><a class="btn" href="#support" data-plan="Monthly, $700 for the first month" data-later="Monthly, $1,000 a month">Start monthly</a></article>
 <article><span class="tag">33% off until 31 January</span><h3>Designs only</h3><p class="who">Image ads for your store</p><p class="was"><s data-usd="300">$300</s>from 1 February</p><p class="price" data-usd="200" data-full="300"><span>$200</span><small>first month</small></p>
 <ul><li><b>12 designs</b> a month, 3 every week</li><li>Vertical and square sizes</li><li>One round of changes</li></ul><a class="btn" href="#support" data-plan="Designs only, $200 for the first month" data-later="Designs only, $300 a month">Start designs</a></article>
 </div>
@@ -159,14 +210,14 @@ dialog .btn{margin:12px auto 0;display:flex}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ways>*{display:flex;flex-direction:column;gap:6px;background:var(--wh);border-radius:22px;padding:26px;text-decoration:none;min-height:210px}
 .ways svg{width:44px;height:44px;margin-bottom:auto}.ways h3{margin-top:18px;font-size:23px}.ways span{color:var(--dim);overflow-wrap:anywhere}
-.ways a{transition:translate .2s}.ways a:hover{translate:0 -4px}
+.ways button{border:0;text-align:left;font:inherit;align-items:flex-start}.ways a,.ways button{transition:translate .2s}.ways a:hover,.ways button:hover{translate:0 -4px}
 @media(max-width:760px){.ways{grid-template-columns:minmax(0,1fr)}.ways>*{min-height:0;padding:22px}}
 footer{padding:26px max(5vw,18px)}footer div.in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer .logo{font-size:28px}footer a{padding:10px 0}
 </style>
 <section class="band" id="contact"><div class="in"><h2>Tell us about your brand</h2>
 <p class="lead">New or already selling, we work with brands anywhere in the world. Pick whichever you already use.</p>
 <div class="ways">
-<a data-wa><svg viewBox="0 0 44 44" fill="none" stroke="#1b120d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 39l2.6-9A17 17 0 1 1 14 36.600z"/><path d="M16 15c-1 6 6 14 13 14l2-4-5-2-2 2c-2-1-4-3-5-5l2-2-2-5z" fill="#f4571f" stroke="none"/></svg><h3>WhatsApp</h3><span data-watext>Quick questions and voice notes</span></a>
+<button data-chat><svg viewBox="0 0 44 44" fill="none" stroke="#1b120d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 8h32v23H20l-9 7v-7H6z"/><path d="M15 17h14M15 23h9" stroke="#f4571f"/></svg><h3>Chat with us</h3><span>Right here on this page. Quick questions, ideas and product links</span></button>
 <a href="https://ig.me/m/vincentrhys.studio" target="_blank" rel="noopener"><svg viewBox="0 0 44 44" fill="none" stroke="#1b120d" stroke-width="3" aria-hidden="true"><rect x="5" y="5" width="34" height="34" rx="10"/><circle cx="22" cy="22" r="8" fill="#f4571f"/><circle cx="31.500" cy="12.500" r="1.500" fill="#1b120d"/></svg><h3>Instagram</h3><span>Message @vincentrhys.studio</span></a>
 <a href="#support"><svg viewBox="0 0 44 44" fill="none" stroke="#1b120d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="9" width="36" height="27" rx="5"/><path d="M5 12l17 13 17-13" stroke="#f4571f"/></svg><h3>Support page</h3><span>Send full details, or find an answer</span></a>
 </div></div></section>
@@ -192,12 +243,14 @@ details{border-top:2px solid var(--ink);padding:4px 0}details:last-of-type{borde
 <div class="pair"><div><label for="name">Your name</label><input id="name" autocomplete="name" required></div><div><label for="brand">Brand or product</label><input id="brand" autocomplete="organization"></div></div>
 <div><label for="link">Website or app link (optional)</label><input id="link" inputmode="url" placeholder="https://"></div>
 <div><label for="msg">Your message</label><textarea id="msg" required placeholder="What do you sell, who buys it, and what do you want the ad to do?"></textarea></div>
-<div class="cta"><button class="btn" data-by="wa" id="bywa">Send on WhatsApp</button><button class="btn" data-by="mail">Send by email</button><button class="btn l" data-by="copy">Copy message</button></div>
+<div class="cta"><button class="btn" data-by="chat">Send in the chat</button><button class="btn l" data-by="mail">Send by email</button><button class="btn l" data-by="copy">Copy message</button></div>
 <p id="note" role="status"></p>
-<p class="mini">Your message opens in the app you choose, already written, and you press send there. This website doesn't store it.</p>
+<p class="mini">The chat keeps your message so we can reply there. Email opens your own mail app, already written.</p>
 </form></div>
 <div><h2>Common questions</h2><div style="margin-top:24px">
 <details open><summary>How much does an ad cost?</summary><p><span id="faqp">Until 31 January 2027, one week is $200, and your first month is $700 for Monthly or $200 for Designs only. From 1 February they are $300, $1,000 and $300. Monthly plans renew at the full price.</span> Prices are in US dollars. You can pay in naira too. A bigger film gets its own fixed price before anything starts.</p></details>
+<details><summary>What is a character series?</summary><p>We turn your product into a character with its own look, voice and personality. Each week it gets a new short story, and your product is part of it. People start to recognise it, so your next ad isn't starting from zero.</p></details>
+<details><summary>Who owns the character?</summary><p>Once you've paid, we pass on all the rights we hold in it, and the final files are yours to use. Some countries give AI-made work limited copyright protection, and our agreement explains that before we start.</p></details>
 <details><summary>What does "3 different openings" mean?</summary><p>The first seconds decide if people keep watching. We make one ad, then change how it starts in each version, so you can run all three and see which one your customers stop for.</p></details>
 <details><summary>Do you run the ads for me?</summary><p>No. We make the videos and designs, and you or your ads manager run them. No one can promise sales from an ad, so we don't.</p></details>
 <details><summary>Is the footage AI?</summary><p>Yes. The film shots are made with AI. The script, app screens, labels, edit and sound are then designed and checked by a person. We label AI content when we post it.</p></details>
@@ -211,28 +264,29 @@ details{border-top:2px solid var(--ink);padding:4px 0}details:last-of-type{borde
 </div></div></section>
 </main>
 
-<footer class="dark"><div class="in"><a class="logo" href="#home">Studio Rhys</a><a data-wa>WhatsApp</a><a href="https://www.instagram.com/vincentrhys.studio/" target="_blank" rel="noopener">Instagram</a><a id="fm"></a><a href="track.html">My project</a><a href="pay.html">Pay an invoice</a><a href="#support">Support</a></div><p class="in" style="font-size:15px;color:#d9c5b9;padding-top:8px">© 2026 Studio Rhys. Please ask before you copy or reuse any video on this site.</p></footer>
+<footer class="dark"><div class="in"><a class="logo" href="#home">Studio Rhys</a><a href="#contact" data-chat>Chat</a><a href="https://www.instagram.com/vincentrhys.studio/" target="_blank" rel="noopener">Instagram</a><a id="fm"></a><a href="track.html">My project</a><a href="pay.html">Pay an invoice</a><a href="#support">Support</a></div><p class="in" style="font-size:15px;color:#d9c5b9;padding-top:8px">© 2026 Studio Rhys. Please ask before you copy or reuse any video on this site.</p></footer>
 
 <script>
 {
 /* ---- Contact details: change them here only ---- */
-const WHATSAPP = '';                       // digits with country code, no plus, e.g. 2348000000000
 const EMAIL = 'vcclips.studio@gmail.com';
 
 const $=i=>document.getElementById(i), all=s=>[...document.querySelectorAll(s)];
-const ads=[['sudsaro','Sudsaro','Laundry, 3D animation'],['snoutero','Snoutero','Dog food'],['jauntivo','Jauntivo','Travel app'],['krakkado','Krakkado','Chilli sauce'],['puffleaf','Puffleaf','Tea, 2D animation'],['zapollo','Zapollo','Cold brew coffee'],['keyvello','Keyvello','Home finding app'],['quillowe','Quillowe','Invoicing app'],['lumelune','Lumelune','Night skincare'],['repvanta','Repvanta','Workout app'],['padiyo','Padiyo','Card game app']];
+const ads=[['twanglo','Twanglo','Dental floss, 3D animation'],['bouncivo','Bouncivo','Sneakers'],['gulpotto','Gulpotto','Self-watering pot, 2D animation'],['sudsaro','Sudsaro','Laundry, 3D animation'],['snoutero','Snoutero','Dog food'],['jauntivo','Jauntivo','Travel app'],['krakkado','Krakkado','Chilli sauce'],['puffleaf','Puffleaf','Tea, 2D animation'],['zapollo','Zapollo','Cold brew coffee'],['keyvello','Keyvello','Home finding app'],['quillowe','Quillowe','Invoicing app'],['lumelune','Lumelune','Night skincare'],['repvanta','Repvanta','Workout app'],['padiyo','Padiyo','Card game app']];
 const more=[['made-zapollo','How we made Zapollo','Behind the scenes'],['made-jauntivo','How we made Jauntivo','Behind the scenes'],['newyear','Happy New Year 2027','Studio greeting']];
 const card=([f,t,s],copy)=>`<button data-v="${f}" aria-label="Play ${t}, ${s}, with sound"${copy?' tabindex="-1" aria-hidden="true"':''}><span class="pic"><video src="v/${f}-p.mp4" poster="v/${f}.jpg" muted loop playsinline preload="none"></video></span><b>${t}</b><small>${s}</small></button>`;
+const cast=[['twanglo','Colin','Popcorn. Moved in on Friday. Has put up curtains and won\'t discuss rent.'],['sudsaro','Stan','Odd sock. Lost his other half in the wash. Still checks every drawer.'],['gulpotto','The plant','Day nine without water. Keeping a diary. Blames the cactus.'],['puffleaf','The cloud','Follows one girl everywhere. Softens after a good cup of tea.']];
+$('castlist').innerHTML=cast.map(([f,n,t])=>`<button data-v="${f}" aria-label="Watch ${n}, with sound"><span class="pic"><video src="v/${f}-p.mp4" poster="v/${f}.jpg" muted loop playsinline preload="none"></video></span><b>${n}</b><small>${t}</small></button>`).join('');
 const list=[...ads,...more];$('ads').innerHTML=list.map(x=>card(x)).join('')+list.map(x=>card(x,1)).join('');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,belt=$('belt');let held=calm,busy=0,pos=0,last=0;
-const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.want=e.isIntersecting;v.want&&!held?v.play().catch(()=>{}):v.pause()}),{threshold:.15});all('.reel video').forEach(v=>{v.muted=true;seen.observe(v)});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.want=e.isIntersecting;v.want&&!held?v.play().catch(()=>{}):v.pause()}),{threshold:.15});all('.reel video,.cast video').forEach(v=>{v.muted=true;seen.observe(v)});
 const half=()=>$('ads').children[list.length].offsetLeft-$('ads').children[0].offsetLeft;
 const wrap=()=>{const h=half();if(belt.scrollLeft>=h)belt.scrollLeft-=h;else if(belt.scrollLeft<=0&&busy)belt.scrollLeft+=h;pos=belt.scrollLeft};
 const roll=t=>{const dt=Math.min(50,t-last);last=t;if(!held&&!document.hidden&&t>busy&&!$('player').open){if(Math.abs(pos-belt.scrollLeft)>2)pos=belt.scrollLeft;pos+=dt*.045;const h=half();if(pos>=h)pos-=h;belt.scrollLeft=pos}requestAnimationFrame(roll)};requestAnimationFrame(roll);
 const rest=ms=>{busy=performance.now()+ms};
 belt.addEventListener('focusin',e=>e.target.matches(':focus-visible')&&rest(1e9));belt.addEventListener('focusout',()=>rest(300));
 for(const n of['touchstart','wheel'])belt.addEventListener(n,()=>rest(3500),{passive:true});belt.addEventListener('touchend',()=>{rest(2500);setTimeout(wrap,1200)},{passive:true});
-const paint=()=>{$('hold').textContent=held?'Play':'Pause';all('.reel video').forEach(v=>held?v.pause():v.want&&v.play().catch(()=>{}))};$('hold').onclick=()=>{held=!held;busy=0;paint()};paint();
+const paint=()=>{$('hold').textContent=held?'Play':'Pause';all('.reel video,.cast video').forEach(v=>held?v.pause():v.want&&v.play().catch(()=>{}))};$('hold').onclick=()=>{held=!held;busy=0;paint()};paint();
 const hop=d=>{const w=($('ads').children[1].offsetLeft-$('ads').children[0].offsetLeft)*2,h=half();if(d<0&&belt.scrollLeft<w)belt.scrollLeft+=h;if(d>0&&belt.scrollLeft>h)belt.scrollLeft-=h;rest(2500);belt.scrollBy({left:d*w,behavior:calm?'auto':'smooth'})};$('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);
 const pics=[['zapollo-1','Zapollo: 3pm called. We hung up.'],['jauntivo-1','Jauntivo: Your sofa will still be there, with a boarding pass from sofa to sun'],['quillowe-1','Quillowe: Just following up on my follow-up, and a paid invoice'],['repvanta-2','Repvanta: Her gym costs two bottles, an older woman lifting water bottles'],['padiyo-2','Padiyo: Sorry, Mum. Pick two.'],['padiyo-1','Padiyo: She raised you. She won\'t spare you.'],['zapollo-2','Zapollo: the same man at 2:59 and at 3:01'],['quillowe-2','Quillowe: You make coffee. We chase money.'],['repvanta-1','Repvanta: January has 31 days. Give us 10 minutes of each.'],['jauntivo-2','Jauntivo: a group chat that never plans the trip. Go already.']];
 $('pics').innerHTML=pics.map(([f,a])=>`<button data-p="${f}"><img src="d/${f}.webp" alt="${a}" loading="lazy" width="900" height="1125"></button>`).join('');
@@ -248,21 +302,24 @@ if(Date.now()>=Date.UTC(2027,0,31,23)){all('.was,.offer,.plans .tag').forEach(e=
 {let R=0,on=false;const N=n=>'\u20a6'+(Math.ceil(n*R/1000)*1000).toLocaleString('en-NG');
 const F=u=>on?N(u):'$'+u.toLocaleString('en-US');const cur=()=>{all('.was s').forEach(x=>x.textContent=F(+x.dataset.usd));all('.price').forEach(p=>{p.firstElementChild.textContent=F(+p.dataset.usd);p.classList.toggle('n',on)});$('cur').textContent=on?'Show prices in US dollars':'Show prices in naira';$('cur').setAttribute('aria-pressed',on);$('rate').hidden=!on};
 fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{R=d.rates&&d.rates.NGN;if(!(R>100))return;$('rate').innerHTML='About, at $1 = \u20a6'+Math.round(R).toLocaleString('en-NG')+' today. Your invoice shows the exact naira total. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>';$('ngn').hidden=false}).catch(()=>{});$('cur').onclick=()=>{on=!on;cur()}}
-all('[data-wa]').forEach(a=>{if(WHATSAPP){a.href='https://wa.me/'+WHATSAPP;a.target='_blank';a.rel='noopener'}});
-if(!WHATSAPP){const w=document.querySelector('.ways [data-wa]');w.href='mailto:'+EMAIL;w.querySelector('h3').textContent='Email';w.querySelector('span').textContent=EMAIL;w.querySelector('svg').innerHTML=document.querySelector('.ways a[href="#support"] svg').innerHTML;document.querySelector('.ways a[href="#support"] svg').innerHTML='<circle cx="22" cy="22" r="17"/><path d="M16.500 17.500a5.500 5.500 0 1 1 8 5c-2 1-2.500 2-2.500 4" stroke="#f4571f"/><circle cx="22" cy="31.500" r="1" fill="#f4571f" stroke="#f4571f"/>';all('footer [data-wa]').forEach(e=>e.hidden=true);$('bywa').hidden=true}
 $('fm').href='mailto:'+EMAIL;$('fm').textContent=EMAIL;
 
 const text=()=>[`Topic: ${$('topic').value}`,`Name: ${$('name').value.trim()}`,$('brand').value.trim()&&`Brand: ${$('brand').value.trim()}`,$('link').value.trim()&&`Link: ${$('link').value.trim()}`,'',$('msg').value.trim()].filter(x=>x!==false&&x!==undefined).filter((x,i,a)=>x!==''||i===a.length-2).join('\n');
-const go=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 all('[data-by]').forEach(b=>b.onclick=async e=>{e.preventDefault();
   const bad=['name','msg'].filter(i=>{const x=!$(i).value.trim();x?$(i).setAttribute('aria-invalid','true'):$(i).removeAttribute('aria-invalid');return x});
   if(bad.length){$('note').textContent='Please add '+(bad.length>1?'your name and a message':bad[0]==='name'?'your name':'a message')+' first.';$(bad[0]).focus();return}
   const m=text();
-  if(b.dataset.by==='wa'){go(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`);$('note').textContent='WhatsApp should open with your message. Press send there.'}
+  if(b.dataset.by==='chat'){SRChat.send(m,$('name').value.trim());$('note').textContent='Sent. The chat is open with your message in it.'}
   else if(b.dataset.by==='mail'){location.href=`mailto:${EMAIL}?subject=${encodeURIComponent($('topic').value+' - '+($('brand').value.trim()||$('name').value.trim()))}&body=${encodeURIComponent(m)}`;$('note').textContent=`Your email app should open. If it doesn't, copy the message and send it to ${EMAIL}.`}
   else try{await navigator.clipboard.writeText(m);$('note').textContent=`Copied. Paste it to ${EMAIL} or @vincentrhys.studio.`}catch{$('msg').select();$('note').textContent='Copying was blocked. Select your message and copy it by hand.'}
 });
-all('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('topic').value='A weekly or monthly plan';if(!$('msg').value.trim()||$('msg').value.startsWith('Plan: '))$('msg').value=`Plan: ${a.dataset.plan}\nWhat I sell: `;$('msg').dispatchEvent(new Event('input',{bubbles:true}))}));
+{let plan='';const od=$('order');
+all('[data-plan]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();plan=a.dataset.plan;$('opl').textContent=plan;$('of').hidden=false;$('ok').hidden=true;$('oerr').textContent='';$('oem').removeAttribute('aria-invalid');od.showModal();$('oem').focus()}));
+$('of').onsubmit=e=>{e.preventDefault();const m=$('oem').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m)){$('oem').setAttribute('aria-invalid','true');$('oerr').textContent='Please enter your email, so we can send the invoice.';$('oem').focus();return}
+  SRChat.order({email:m,name:$('onm').value.trim(),brand:$('obr').value.trim(),plan,pay:$('of').cur.value,news:$('onw').checked});
+  $('okt').textContent=`A person will check your order and send the invoice to ${m}. You can add anything else in the chat.`;$('of').hidden=true;$('ok').hidden=false;$('ogo').focus()};
+$('ox').onclick=$('oc').onclick=()=>od.close();$('ogo').onclick=()=>{od.close();SRChat.open()};od.onclick=e=>{if(e.target===od)od.close()}}
 $('f').onsubmit=e=>e.preventDefault();
 
 const tick=()=>{const d=new Date();$('now').textContent=d.toLocaleTimeString('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',weekday:'short'});
@@ -274,5 +331,6 @@ const route=()=>{const h=location.hash.slice(1),s=h==='support';$('support-view'
 addEventListener('hashchange',route);route();
 }
 </script>
+<script src="chat.js"></script>
 </body>
 </html>
