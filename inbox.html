@@ -54,7 +54,7 @@ function draw(force){
   if(list.length&&!c)none('Pick a conversation','Choose one from the list to read it and reply.');
   if(!list.length&&LIVE&&key)none('No messages yet','When someone writes in the website chat, it shows up here and you get an email.');
   if(!c)return;$('m').classList.add('open');
-  if(!$('away').hidden){const a=$('mailit');$('awt').textContent=c.email?'They\'re not on the page right now. Send it by email too:':'They\'re not on the page and left no email. They\'ll see this when they come back in the same browser.';a.hidden=!c.email;a.href='https://mail.google.com/mail/?authuser=vcclips.studio@gmail.com&view=cm&fs=1&to='+encodeURIComponent(c.email||'')+'&su='+encodeURIComponent('Your message to Studio Rhys')+'&body='+encodeURIComponent(away.text+'\n\nVincent, Studio Rhys')}
+  if(!$('away').hidden){const a=$('mailit');$('awt').textContent=c.email?'They\'re not on the page right now. Send it by email too:':'They\'re not on the page and left no email. They\'ll see this when they come back in the same browser.';a.hidden=!c.email;a.href='https://mail.google.com/mail/?authuser=vcclips.studio@gmail.com&view=cm&fs=1&to='+encodeURIComponent(c.email||'')+'&su='+encodeURIComponent('Your message to Vincent Rhys Studio')+'&body='+encodeURIComponent(away.text+'\n\nVincent Rhys Studio')}
   $('nm').textContent=title(c);$('em').textContent=[c.email||'No email yet',c.brand,c.order&&'Order: '+c.order,c.email&&(c.news?'Said yes to news':'No news emails')].filter(Boolean).join('  ·  ');
   const G=$('log'),n=c.msgs.length;G.textContent='';for(const m of c.msgs)G.append(el('div','m '+m.who,m.text));G.scrollTop=1e6;
 }

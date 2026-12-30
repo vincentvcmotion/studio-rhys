@@ -1,4 +1,4 @@
-/* Studio Rhys chat, the visitor's side. Messages show at once, are kept in this browser, and sync with the studio's private inbox.
+/* Vincent Rhys Studio chat, the visitor's side. Messages show at once, are kept in this browser, and sync with the studio's private inbox.
    With API empty (the preview) messages stay in this browser only. */
 {
 const API='https://script.google.com/macros/s/AKfycbxQJsKycuEGuRu7ndSDaunpU_ztgj-XG-g5vI7db8_CaXJmULA87LfNz9Mz_zJJ-gHa/exec',LIVE=/^https?:/.test(API);
@@ -71,8 +71,8 @@ document.head.append(css);
 
 const box=document.createElement('div');box.innerHTML=`
 <button id="sr-open" aria-haspopup="dialog"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h20v14H12l-5 5v-5H3z"/><path d="M8 9.500h10M8 13.500h6"/></svg>Chat<i id="sr-n" hidden></i></button>
-<section id="sr" role="dialog" aria-label="Chat with Studio Rhys" hidden>
-<header><img src="v/twanglo.jpg" alt=""><div><b>Studio Rhys</b><span id="sr-s">Quick answers now, a person soon</span></div><button id="sr-x" aria-label="Close chat">×</button></header>
+<section id="sr" role="dialog" aria-label="Chat with Vincent Rhys Studio" hidden>
+<header><img src="v/twanglo.jpg" alt=""><div><b>Vincent Rhys Studio</b><span id="sr-s">Quick answers now, a person soon</span></div><button id="sr-x" aria-label="Close chat">×</button></header>
 <div class="log" id="sr-log" role="log" aria-live="polite"></div>
 <div class="chips" id="sr-chips"></div>
 <div class="mail" id="sr-mail" hidden><label for="sr-email">Where can we reply if you leave?</label><form id="sr-mf" novalidate><input id="sr-email" type="email" autocomplete="email" placeholder="you@brand.com"><button>Save</button></form><label class="nw"><input type="checkbox" id="sr-nw">Also send me news and offers. I can stop them any time.</label><p id="sr-me" role="alert"></p></div>
@@ -85,9 +85,9 @@ const seen=()=>{const c=chat();if(c.seenYou!==c.msgs.length&&c.msgs.length){c.se
 function draw(){
   const c=chat(),L=$('sr-log'),top=L.scrollTop;L.textContent='';
   const put=(cls,t)=>{const d=document.createElement('div');d.className=cls;d.textContent=t;L.append(d)};
-  put('by','Automatic reply');put('m bot','Hi, welcome to Studio Rhys. We give products a life. What do you sell?');
+  put('by','Automatic reply');put('m bot','Hi, welcome to Vincent Rhys Studio. We give products a life. What do you sell?');
   let prev='bot';
-  for(const m of c.msgs){if(m.who!=='you'&&m.who!==prev)put('by',m.who==='bot'?'Automatic reply':'Studio Rhys');put('m '+m.who,m.text);prev=m.who}
+  for(const m of c.msgs){if(m.who!=='you'&&m.who!==prev)put('by',m.who==='bot'?'Automatic reply':'Vincent Rhys Studio');put('m '+m.who,m.text);prev=m.who}
   if(typing)put('by','Writing…');
   $('sr-off').hidden=!(fails>1&&c.msgs.some(m=>m.un));
   $('sr-chips').hidden=c.msgs.length>0;

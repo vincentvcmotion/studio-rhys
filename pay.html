@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pay an invoice | Studio Rhys</title>
-<meta name="description" content="Pay a Studio Rhys invoice in naira or US dollars.">
+<title>Pay an invoice | Vincent Rhys Studio</title>
+<meta name="description" content="Pay a Vincent Rhys Studio invoice in naira or US dollars.">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <link rel="icon" href="icon.png"><meta name="theme-color" content="#f4571f">
 <style>
@@ -47,11 +47,12 @@ input::placeholder{color:#7a685d;font-weight:500}input[aria-invalid=true]{border
 .card .btn{width:100%;margin-top:22px}.card .btn+.btn{margin-top:12px}#msg{min-height:1.5em;font-weight:700;margin-top:14px}
 .ways2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:32px}.ways2 div{border-top:2px solid var(--ink);padding:22px 0}.ways2 p{margin-top:6px}
 .safe{background:var(--ye)}.safe.band{padding-block:clamp(32px,4vw,52px)}.safe p{max-width:70ch;margin-top:8px;font-size:18px}
-footer{padding:26px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer .logo{font-size:28px}footer a{padding:10px 0}
+footer{padding:26px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer .logo{font-size:24px}footer a{padding:10px 0}
 @media(max-width:820px){.pay,.ways2{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>@media(max-width:480px){header nav a[href$="#support"]{display:none}}@media(max-width:440px){header .logo{font-size:21px}}</style>
 <header><nav class="in" aria-label="Main">
-<a class="logo" href="./#home">Studio Rhys</a>
+<a class="logo" href="./#home">Vincent Rhys Studio</a>
 <a class="m" href="./#work">Work</a><a class="m" href="./#plans">Plans</a><a class="m" href="track.html">My project</a><a href="./#support">Support</a>
 <a class="btn" href="./#contact">Start a project</a>
 </nav></header>
@@ -74,12 +75,12 @@ footer{padding:26px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px
 </div></div></section>
 <section class="band safe"><div class="in"><h3>Check before you send money</h3><p>We only send bank details with your invoice, from our own email or Instagram. If someone sends you new details and says they're us, message us first. We never ask for your card PIN or bank code.</p></div></section>
 </main>
-<footer class="dark"><div class="in"><a class="logo" href="./#home">Studio Rhys</a><a href="https://www.instagram.com/vincentrhys.studio/" target="_blank" rel="noopener">Instagram</a><a href="mailto:vcclips.studio@gmail.com">vcclips.studio@gmail.com</a><a href="./#support">Support</a></div></footer>
+<footer class="dark"><div class="in"><a class="logo" href="./#home">Vincent Rhys Studio</a><a href="https://www.instagram.com/vincentrhys.studio/" target="_blank" rel="noopener">Instagram</a><a href="mailto:vcclips.studio@gmail.com">vcclips.studio@gmail.com</a><a href="./#support">Support</a></div></footer>
 <script>
 {
 const PAYSTACK=''; // public key only (starts with pk_live_). Never put a secret key here.
 const EMAIL='vcclips.studio@gmail.com',$=i=>document.getElementById(i);
-const ask=()=>'mailto:'+EMAIL+'?subject='+encodeURIComponent('Bank details for invoice '+($('inv').value.trim()||''))+'&body='+encodeURIComponent('Hi Studio Rhys,\n\nPlease send your bank account details so I can pay in naira.\n\nInvoice number: '+$('inv').value.trim()+'\nBrand: ');
+const ask=()=>'mailto:'+EMAIL+'?subject='+encodeURIComponent('Bank details for invoice '+($('inv').value.trim()||''))+'&body='+encodeURIComponent('Hi Vincent Rhys Studio,\n\nPlease send your bank account details so I can pay in naira.\n\nInvoice number: '+$('inv').value.trim()+'\nBrand: ');
 const links=()=>{$('bank').href=$('bank2').href=ask()};
 const num=()=>Number($('amt').value.replace(/[^0-9]/g,''));
 const m=location.hash.match(/^#(SR-\d{1,6})(?:-(\d{3,9}))?$/i);if(m){$('inv').value=m[1].toUpperCase();if(m[2])$('amt').value='\u20a6'+Number(m[2]).toLocaleString('en-NG')}

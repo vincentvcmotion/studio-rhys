@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My project | Studio Rhys</title>
-<meta name="description" content="Studio Rhys clients can see which stage their ad is on, what comes next and when it's due.">
+<title>My project | Vincent Rhys Studio</title>
+<meta name="description" content="Vincent Rhys Studio clients can see which stage their ad is on, what comes next and when it's due.">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <link rel="icon" href="icon.png"><meta name="theme-color" content="#f4571f">
 <style>
@@ -62,11 +62,12 @@ form{margin-top:28px;max-width:640px}label{display:block;font-weight:750;margin-
 .item a{display:inline-block;padding:10px 0 0;font-weight:750;color:var(--ye)}
 .log{list-style:none;margin-top:26px}.log li{padding:16px 0;border-top:2px solid #fffdfb40}.log time{display:block;font-size:15px;color:#e9d9cf}
 .help{background:var(--wh)}.help .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
-footer{padding:26px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer .logo{font-size:28px}footer a{padding:10px 0}
+footer{padding:26px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer .logo{font-size:24px}footer a{padding:10px 0}
 @media print{header,footer,.help{display:none}}
 </style>
+<style>@media(max-width:480px){header nav a[href$="#support"]{display:none}}@media(max-width:440px){header .logo{font-size:21px}}</style>
 <header><nav class="in" aria-label="Main">
-<a class="logo" href="./#home">Studio Rhys</a>
+<a class="logo" href="./#home">Vincent Rhys Studio</a>
 <a class="m" href="./#work">Work</a><a class="m" href="./#plans">Plans</a><a class="m" href="track.html" aria-current="page">My project</a><a href="./#support">Support</a>
 <a class="btn" href="./#contact">Start a project</a>
 </nav></header>
@@ -77,7 +78,7 @@ footer{padding:26px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px
 <section class="band"><div class="in two" style="align-items:center"><div><h2>Not a client yet?</h2><p style="margin-top:14px;font-size:19px;max-width:48ch">Open the example to see the page you'd get, from the first script to the final files.</p></div><div class="row"><button class="btn y" id="ex">See an example</button><a class="btn l" href="./#plans">Look at the plans</a></div></div></section>
 </main>
 <main id="proj" hidden></main>
-<footer class="dark"><div class="in"><a class="logo" href="./#home">Studio Rhys</a><a href="https://www.instagram.com/vincentrhys.studio/" target="_blank" rel="noopener">Instagram</a><a href="mailto:vcclips.studio@gmail.com">vcclips.studio@gmail.com</a><a href="pay.html">Pay an invoice</a><a href="./#support">Support</a></div></footer>
+<footer class="dark"><div class="in"><a class="logo" href="./#home">Vincent Rhys Studio</a><a href="https://www.instagram.com/vincentrhys.studio/" target="_blank" rel="noopener">Instagram</a><a href="mailto:vcclips.studio@gmail.com">vcclips.studio@gmail.com</a><a href="pay.html">Pay an invoice</a><a href="./#support">Support</a></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -94,10 +95,10 @@ function show(p,example){
   `<section class="band dark"><div class="in two"><div><h2>What we're making</h2><div class="items">${(p.items||[]).map(x=>{const k=x.done?7:Math.max(0,Math.min(6,x.stage));return `<div class="item"><div class="t"><h3>${esc(x.name)}</h3><span>${x.done?'Finished':esc(S[k][0])}</span></div><div class="bar" aria-hidden="true">${S.map((_,i)=>`<i class="${i<k?'f':i===k?'c':''}"></i>`).join('')}</div>${link(x.link)?`<a href="${link(x.link)}" target="_blank" rel="noopener">${esc(x.linkText||'Watch it')}</a>`:''}</div>`}).join('')}</div></div>
   <div><h2>Latest updates</h2><ul class="log">${(p.log||[]).map(l=>`<li><time datetime="${esc(l.date)}">${day(l.date)}</time>${esc(l.text)}</li>`).join('')}</ul></div></div></section>`+
   `<section class="band help"><div class="in"><div><h2>Something to tell us?</h2><p style="margin-top:10px;max-width:52ch">Send your notes with the time in the video, like 0:07, so we change the right moment.</p></div><div class="row"><a class="btn" href="./#support">Send a message</a>${example?'':'<button class="btn l" id="bye">Close this page</button>'}</div></div></section>`;
-  $('gate').hidden=true;$('proj').hidden=false;scrollTo(0,0);$('ttl').focus({preventScroll:true});document.title=(example?'Example project':esc(p.client))+' | Studio Rhys';
+  $('gate').hidden=true;$('proj').hidden=false;scrollTo(0,0);$('ttl').focus({preventScroll:true});document.title=(example?'Example project':esc(p.client))+' | Vincent Rhys Studio';
   if($('out'))$('out').onclick=close;if($('bye'))$('bye').onclick=close;
 }
-const close=()=>{history.replaceState(null,'',location.pathname);$('proj').hidden=true;$('proj').innerHTML='';$('gate').hidden=false;$('code').value='';$('err').textContent='';document.title='My project | Studio Rhys';scrollTo(0,0)};
+const close=()=>{history.replaceState(null,'',location.pathname);$('proj').hidden=true;$('proj').innerHTML='';$('gate').hidden=false;$('code').value='';$('err').textContent='';document.title='My project | Vincent Rhys Studio';scrollTo(0,0)};
 const example=()=>{const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};show({client:'Zapollo Cold Brew',plan:'One week plan',stage:4,note:'The film shots are chosen. Now we\'re adding your can, the voice and the sound.',due:D(2),dates:[D(-4),D(-3),D(-2),D(-1),D(1),D(2),D(4)],
   items:[{name:'Video 1: opens on the 3pm yawn',stage:4},{name:'Video 2: opens on the can',stage:4},{name:'Video 3: opens on the ice',stage:3},{name:'3 designs for feed and stories',stage:2}],
   log:[{date:D(0),text:'Your real label is on the can in every shot.'},{date:D(-1),text:'All film shots are chosen. The ice scene came out best.'},{date:D(-2),text:'You approved the look: warm orange, late afternoon light.'},{date:D(-3),text:'You approved the script.'}]},true)};
